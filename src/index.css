@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #081d1a;
+    color: #f5f3ee;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar for panels */
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 184, 75, 0.35);
+  border-radius: 999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 184, 75, 0.55);
+}
+
+/* Sleek dark translucent UI surface inspired by Warung Life Simulator */
+.hud-surface {
+  background: rgba(20, 17, 12, 0.86);
+  border: 1px solid rgba(255, 214, 90, 0.24);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+}
+
+.hud-surface-subtle {
+  background: rgba(20, 17, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpPhone {
+  from {
+    opacity: 0;
+    transform: translateY(42px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out both;
+}
+
+.animate-slide-up-phone {
+  animation: slideUpPhone 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+

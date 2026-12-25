@@ -1,0 +1,6 @@
+{
+  "name": "Calon CEO",
+  "description": "Game simulasi kehidupan 3D khas Indonesia: mulai dari lulusan SMA/SMK, kuliah atau bekerja, upgrade kontrakan 3 petak jadi rumah mewah, bangun usaha, berkeluarga, multiplayer, dan kejar ranking kekayaan Rupiah tertinggi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

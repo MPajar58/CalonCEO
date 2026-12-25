@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "PlayerSave": {
+      "title": "PlayerSave",
+      "description": "Private cloud save state for a Calon CEO player.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "appearance": { "type": "object" },
+        "cash": { "type": "number" },
+        "day": { "type": "number" },
+        "timeOfDay": { "type": "number" },
+        "weather": { "type": "string", "enum": ["sunny", "rain"] },
+        "lifePath": { "type": "string", "enum": ["undecided", "kuliah", "kerja"] },
+        "education": { "type": "string", "enum": ["SMA/SMK", "D3", "S1", "S2"] },
+        "studyProgress": { "type": "number" },
+        "currentJobId": { "type": "string", "maxLength": 32 },
+        "shiftPreset": { "type": "string", "enum": ["pagi", "siang", "weekend"] },
+        "attendanceStatus": { "type": "string", "enum": ["pending", "present", "absent", "holiday"] },
+        "remindedDay": { "type": "number" },
+        "shiftsCompleted": { "type": "number" },
+        "houseLevel": { "type": "number" },
+        "needs": { "type": "object" },
+        "ownedAssets": { "type": "array" },
+        "equippedVehicleId": { "type": "string", "maxLength": 32 },
+        "ownedBusinesses": { "type": "array" },
+        "family": { "type": "object" },
+        "claimedMissions": { "type": "array" },
+        "totalEarned": { "type": "number" },
+        "posX": { "type": "number" },
+        "posZ": { "type": "number" },
+        "inHouse": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerName", "appearance", "cash", "day", "timeOfDay", "weather", "lifePath", "education", "studyProgress", "currentJobId", "shiftPreset", "attendanceStatus", "remindedDay", "shiftsCompleted", "houseLevel", "needs", "ownedAssets", "equippedVehicleId", "ownedBusinesses", "family", "claimedMissions", "totalEarned", "posX", "posZ", "inHouse", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public wealth ranking entry (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "jobTitle": { "type": "string", "maxLength": 40 },
+        "houseLevel": { "type": "number" },
+        "businessCount": { "type": "number" },
+        "netWorth": { "type": "number" },
+        "cash": { "type": "number" },
+        "hasSpouse": { "type": "boolean" },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "skinColor": { "type": "string", "maxLength": 12 },
+        "shirtColor": { "type": "string", "maxLength": 12 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerName", "jobTitle", "houseLevel", "businessCount", "netWorth", "cash", "hasSpouse", "gender", "skinColor", "shirtColor", "updatedAt"]
+    },
+    "PresencePlayer": {
+      "title": "PresencePlayer",
+      "description": "Realtime multiplayer avatar state (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "jobTitle": { "type": "string", "maxLength": 40 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "rotY": { "type": "number" },
+        "inHouse": { "type": "boolean" },
+        "houseLevel": { "type": "number" },
+        "vehicleId": { "type": "string", "maxLength": 32 },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "skinColor": { "type": "string", "maxLength": 12 },
+        "hairColor": { "type": "string", "maxLength": 12 },
+        "hairStyle": { "type": "string", "enum": ["short", "parted", "wolfcut", "pompadour", "curly", "long", "bob", "ponytail", "hijab", "peci"] },
+        "outfitStyle": { "type": "string", "enum": ["casual", "batik", "campus", "hoodie", "jacket", "flannel", "blazer", "suit"] },
+        "shirtColor": { "type": "string", "maxLength": 12 },
+        "pantsColor": { "type": "string", "maxLength": 12 },
+        "greeting": { "type": "string", "maxLength": 60 },
+        "greetingAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerName", "jobTitle", "x", "y", "z", "rotY", "inHouse", "houseLevel", "vehicleId", "gender", "skinColor", "hairColor", "hairStyle", "outfitStyle", "shirtColor", "pantsColor", "greeting", "greetingAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerSave" },
+      "description": "Private save game document strictly owned by userId."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public wealth leaderboard entries without PII."
+    },
+    "/presence/{userId}": {
+      "schema": { "$ref": "#/entities/PresencePlayer" },
+      "description": "Public multiplayer avatar positions and greetings without PII."
+    }
+  }
+}
